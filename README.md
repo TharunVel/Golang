@@ -2,10 +2,10 @@
 
 A simplified payment switch authorization engine built in Go using only the standard library (`net/http`, `encoding/json`, `crypto/sha256`, `sync`).
 
-## Design Highlights (Good to Know for Interviews)
+## Design Highlights 
 
-- **Why `sync.RWMutex`?** Multiple `GET` requests (balance & history) can read concurrently, while `POST /api/transaction` acquires an exclusive write lock so the balance check, balance update, and transaction logging happen atomically without race conditions.
-- **Why `int64` for money?** Floating-point numbers (`float64`) introduce binary rounding errors (e.g., `0.1 + 0.2 != 0.3`). Using `int64` keeps arithmetic exact.
+- `sync.RWMutex`?** Multiple `GET` requests (balance & history) can read concurrently, while `POST /api/transaction` acquires an exclusive write lock so the balance check, balance update, and transaction logging happen atomically without race conditions.
+- `int64` for money?** Floating-point numbers (`float64`) introduce binary rounding errors (e.g., `0.1 + 0.2 != 0.3`). Using `int64` keeps arithmetic exact.
 - **Security:** PINs are hashed with SHA-256 (`HashPIN`), compared in constant time (`subtle.ConstantTimeCompare`), and never stored or logged in plaintext.
 
 ## Setup & Run
